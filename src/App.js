@@ -22,7 +22,7 @@ function App() {
 
   const fetchDocuments = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:8000/documents');
+      const response = await axios.get('https://ai-assistant-backend-7.onrender.com/documents');
       setDocuments(response.data.documents);
     } catch (error) {
       console.error('Error fetching documents:', error);
@@ -46,7 +46,7 @@ function App() {
 
     try {
       setLoading(true);
-      const response = await axios.post('http://127.0.0.1:8000/upload', formData, {
+      const response = await axios.post('https://ai-assistant-backend-7.onrender.com/upload', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       setUploadMessage(response.data.message);
@@ -62,7 +62,7 @@ function App() {
 
   const handleDelete = async (docId) => {
     try {
-      await axios.delete(`http://127.0.0.1:8000/documents/${docId}`);
+      await axios.delete(`https://ai-assistant-backend-7.onrender.com/documents/${docId}`);
       setSelectedDocs(prev => prev.filter(id => id !== docId));
       fetchDocuments();
     } catch (error) {
@@ -73,7 +73,7 @@ function App() {
   const handleSummarize = async (docId) => {
     try {
       setSummarizingId(docId);
-      const response = await axios.post('http://127.0.0.1:8000/summarize', {
+      const response = await axios.post('https://ai-assistant-backend-7.onrender.com/summarize', {
         document_id: docId
       });
       setSummaries(prev => ({ ...prev, [docId]: response.data.summary }));
@@ -97,7 +97,7 @@ function App() {
     }
     try {
       setComparing(true);
-      const response = await axios.post('http://127.0.0.1:8000/compare', {
+      const response = await axios.post('https://ai-assistant-backend-7.onrender.com/compare', {
         document_ids: selectedDocs,
         comparison_topic: comparisonTopic || "General comparison"
       });
@@ -115,7 +115,7 @@ function App() {
 
     try {
       setLoading(true);
-      const response = await axios.post('http://127.0.0.1:8000/search', {
+      const response = await axios.post('https://ai-assistant-backend-7.onrender.com/search', {
         query: query,
         n_results: 3,
       });
